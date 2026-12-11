@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.elock
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.local/

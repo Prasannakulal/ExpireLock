@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String     @id
+  email         String
+  createdAt     DateTime   @default(now())
+  connectorHash String?    @unique
+  documents     Document[]
+}
+
+model Document {
+  id             String      @id
+  ownerId        String
+  owner          User        @relation(fields: [ownerId], references: [id])
+  name           String
+  createdAt      DateTime
+  expiresAt      DateTime
+  rotateEverySec Int
+  mask           String
+  validUntil     DateTime?
+  failures       Int         @default(0)
+  shredded       Boolean     @default(false)
+  material       Material?
+  logs           AccessLog[]
+  @@index([ownerId])
+  @@index([shredded, expiresAt])
+  @@index([shredded, validUntil])
+}
+
+model Material {
+  docId            String   @id
+  document         Document @relation(fields: [docId], references: [id], onDelete: Cascade)
+  wrappedDek       Bytes
+  wrappedPassword  Bytes
+  file             Bytes
+  maskedPages      Bytes
+}
+
+model AccessLog {
+  id       Int      @id @default(autoincrement())
+  docId    String
+  document Document @relation(fields: [docId], references: [id])
+  at       DateTime
+  actor    String
+  result   String
+  @@index([docId, id])
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@expirelock/masking",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@expirelock/core": "0.1.0",
+    "piilite": "0.3.0"
+  }
+}
